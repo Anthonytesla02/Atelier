@@ -1,0 +1,1294 @@
+BUILD A COMPLETE AI-POWERED OUTFIT GENERATOR AND SMART DIGITAL CLOSET
+
+Act as a senior product designer, fashion technology engineer, full-stack software architect, computer vision engineer, and expert fashion stylist.
+
+I want you to design and build a complete, robust, production-minded, mobile-first outfit generator and digital closet application.
+
+This must be a genuinely functional application, not a static UI concept, landing page, or non-functional prototype.
+
+The application should help users organize their clothing, create a customizable personal avatar, generate stylish outfits for different occasions using the clothing they own, preview the outfits on their avatar, swipe through recommendations, save complete outfits, and gradually improve recommendations based on user preferences.
+
+The application must have a sophisticated fashion compatibility engine. It must understand why certain clothing combinations look good and why others do not.
+
+CRITICAL PRODUCT REQUIREMENT: Do not rely on Gemini or another AI model to randomly generate clothing combinations. Build a deterministic, rule-based fashion matching and scoring engine as the core of the application. Use AI as an intelligent supporting component, not as the primary outfit decision-maker.
+
+Build the actual application and its functionality. Do not respond with only a plan or architectural description.
+
+---
+
+1. PRODUCT VISION
+
+Create an elegant, premium-feeling personal fashion assistant that combines:
+
+- A personal digital wardrobe.
+- A customizable personal avatar.
+- An intelligent outfit recommendation engine.
+- An AI-powered natural-language outfit search.
+- An outfit swipe and discovery experience.
+- A saved outfits collection.
+- A personal style-learning system.
+- A visual outfit preview system.
+
+A user should be able to type something like:
+
+"Give me five stylish smart-casual outfits for a dinner date. I want something mature, slightly sophisticated, with neutral colours. Use my clothes, avoid my red sneakers, and don't make it look too formal."
+
+The application should interpret this request, inspect the user's available wardrobe, construct possible outfits, reject incompatible combinations, score the remaining combinations, and present the best results.
+
+Another example:
+
+"I am attending a beach party this weekend. Give me something relaxed, fashionable and comfortable. Prefer lighter colours."
+
+The engine should understand the occasion, desired style, colour preferences and practical requirements.
+
+The user must be able to see each generated outfit on their own avatar.
+
+---
+
+2. TECHNICAL ARCHITECTURE
+
+Build this as an installable, mobile-first Progressive Web App (PWA).
+
+The application must prioritize smartphone screens and touch interactions. It should work beautifully at 360px screen width and scale appropriately to larger screens without turning into a desktop-first application.
+
+Use the following architecture:
+
+Frontend
+
+- React.
+- TypeScript.
+- Modern, reusable component architecture.
+- Mobile-first responsive layouts.
+- PWA manifest and service worker.
+- Smooth touch gestures and animations.
+- Accessible components and sensible loading states.
+
+Backend
+
+- Use the full-stack backend available inside Google AI Studio.
+- Use Node.js server-side functionality for protected operations and AI requests.
+- Use Firebase Authentication for user accounts.
+- Use Cloud Firestore for persistent user data.
+- Use Firebase Storage for clothing and avatar images when available within the configured project.
+- Create proper database security rules.
+
+Do not use Supabase, Vercel, or unnecessary external backend platforms.
+
+Do not expose Gemini API keys or other secrets in frontend code. Use the secure server-side secret management available in Google AI Studio.
+
+Create a storage abstraction that supports local IndexedDB caching and secure cloud image storage. If Firebase Storage is unavailable within the selected project configuration, do not pretend that images have been synchronized across devices. Provide a functioning local image-storage fallback and clearly communicate its limitations.
+
+Keep the application usable on a limited budget. Avoid paid third-party dependencies and unnecessary external APIs. Apply sensible usage limits and caching to AI operations.
+
+---
+
+3. APPLICATION STRUCTURE AND NAVIGATION
+
+Create a modern mobile application with five main bottom-navigation destinations:
+
+1. Discover
+2. Generate
+3. My Closet
+4. My Avatar
+5. Profile
+
+Design the interface to feel like a premium fashion and lifestyle application.
+
+The design should be visually sophisticated, clean, modern and editorial.
+
+Use:
+
+- A warm, neutral visual palette.
+- Off-white, soft grey, black and carefully selected accent colours.
+- High-quality typography.
+- Generous spacing.
+- Rounded but restrained cards.
+- Beautiful clothing imagery and product thumbnails.
+- Smooth transitions.
+- Thoughtful loading and empty states.
+- Clear visual hierarchy.
+
+Avoid generic AI-dashboard design, excessive gradients, excessive glassmorphism, cluttered layouts, and oversized decorative elements.
+
+Every screen must be optimized for one-handed mobile use.
+
+Discover screen
+
+Create a personalized home screen featuring:
+
+- A welcome message.
+- The user's avatar wearing a featured outfit.
+- Quick outfit generation.
+- Suggested occasions.
+- Recently generated outfits.
+- Recently saved looks.
+- A shortcut to add clothing.
+- A small overview of the user's wardrobe.
+
+Suggested occasion shortcuts:
+
+- Casual.
+- Smart casual.
+- Work.
+- School.
+- Date night.
+- Dinner.
+- Party.
+- Wedding.
+- Church.
+- Travel.
+- Vacation.
+- Beach.
+- Gym.
+- Formal events.
+- Everyday wear.
+
+Allow the system to support additional occasions.
+
+Generate screen
+
+This is the primary feature.
+
+Create an intuitive outfit generation interface containing:
+
+- A natural-language prompt field.
+- Occasion selection.
+- Style selection.
+- Dress-code selection.
+- Preferred colour palette.
+- Weather and temperature preferences.
+- Clothing restrictions.
+- A setting to use only clothing already in the user's closet.
+- An option to request outfits that include suggested missing pieces.
+- A generate button.
+
+The user should not have to fill out every field. A natural-language prompt should be sufficient.
+
+Present advanced filters in a collapsible section to keep the interface simple.
+
+My Closet screen
+
+Create a digital wardrobe divided into useful categories:
+
+- Tops.
+- Shirts.
+- T-shirts.
+- Knitwear.
+- Jackets.
+- Coats.
+- Trousers.
+- Jeans.
+- Shorts.
+- Skirts.
+- Dresses.
+- Jumpsuits.
+- Shoes.
+- Sneakers.
+- Boots.
+- Sandals.
+- Bags.
+- Belts.
+- Watches.
+- Jewellery.
+- Accessories.
+- Other.
+
+Allow search, filtering, sorting and category selection.
+
+Provide:
+
+- Grid view.
+- Optional compact list view.
+- Clothing item details.
+- Edit item.
+- Delete item.
+- Mark as unavailable.
+- Mark as favourite.
+- Track usage.
+- View outfits containing that item.
+
+The user should be able to add clothing by taking a photo or selecting an image from their phone.
+
+After uploading an image, use AI-assisted image analysis to identify the clothing type and suggest its attributes.
+
+The user must be able to correct those attributes before saving.
+
+Do not force users to rely on AI classification.
+
+---
+
+4. CLOTHING DATA AND FASHION TAXONOMY
+
+The matching engine needs structured clothing data.
+
+Every wardrobe item should support the following attributes:
+
+Core identification
+
+- Unique item ID.
+- Item name.
+- Main category.
+- Subcategory.
+- Brand, optional.
+- User notes, optional.
+- Image reference.
+- Date added.
+
+Colour information
+
+- Primary colour.
+- Secondary colours.
+- HEX colour values where available.
+- Colour family.
+- Hue.
+- Saturation.
+- Lightness.
+- Warm or cool undertone.
+- Neutral or accent classification.
+- Dominant colour percentages.
+
+Style information
+
+- Formality rating from 1 to 5.
+- Style tags.
+- Occasion suitability.
+- Dress-code suitability.
+- Casual, smart-casual, business, formal, streetwear, minimalist, classic, sporty, elegant and other appropriate style classifications.
+
+Garment construction
+
+- Fit: slim, regular, relaxed, oversized, fitted and other appropriate options.
+- Silhouette.
+- Volume.
+- Length.
+- Waist rise where applicable.
+- Sleeve length.
+- Neckline where applicable.
+- Fabric.
+- Texture.
+- Pattern.
+- Pattern scale.
+- Season suitability.
+- Weather suitability.
+
+User information
+
+- Favourite status.
+- Wear frequency.
+- Last worn date.
+- Availability status.
+- User-defined tags.
+- Fit preference.
+- Personal rating.
+
+Create a reliable TypeScript data model for these attributes.
+
+Do not make every field compulsory. Support items with incomplete metadata.
+
+Use normalized values instead of relying on inconsistent natural-language labels.
+
+For example, colours such as navy, midnight blue and dark blue should map to a consistent colour representation while retaining the original display name.
+
+Create a versioned fashion taxonomy and rules configuration that can be expanded later without rewriting the entire engine.
+
+---
+
+5. THE CORE FASHION MATCHING ENGINE
+
+THIS IS THE MOST IMPORTANT PART OF THE APPLICATION.
+
+Build a dedicated TypeScript fashion matching engine separate from the AI layer.
+
+The engine must be deterministic, testable, explainable and independent of Gemini.
+
+Create modular files for:
+
+- Clothing normalization.
+- Colour analysis.
+- Colour harmony.
+- Silhouette compatibility.
+- Garment compatibility.
+- Formality compatibility.
+- Occasion compatibility.
+- Pattern compatibility.
+- Fabric and texture compatibility.
+- Weather and season compatibility.
+- Style compatibility.
+- Outfit candidate generation.
+- Outfit scoring.
+- Outfit rejection.
+- Outfit ranking.
+- Outfit diversity.
+- Explanation generation.
+
+The engine must never simply select random pieces from the closet.
+
+A. Outfit construction templates
+
+Build valid outfit structures.
+
+Examples:
+
+Standard separates
+
+- Top + bottom + shoes.
+- Top + bottom + shoes + outerwear.
+- Top + bottom + shoes + accessories.
+
+One-piece outfits
+
+- Dress + shoes.
+- Dress + shoes + outerwear.
+- Jumpsuit + shoes.
+- Jumpsuit + shoes + accessories.
+
+Additional combinations
+
+- Matching coordinated clothing sets.
+- Layered outfits.
+- Weather-appropriate outfits.
+- Occasion-specific combinations.
+
+The engine must understand mutually exclusive garment types.
+
+For example:
+
+- A dress should not receive a separate pair of trousers as its base combination.
+- A coordinated two-piece set should retain its intended relationship.
+- An outerwear garment is optional unless conditions require it.
+- Shoes should not be selected without considering the outfit's occasion and construction.
+
+Create extensible outfit templates rather than writing one massive hardcoded function.
+
+B. Stage one: hard compatibility filters
+
+Before scoring an outfit, run hard rejection rules.
+
+Reject candidates when:
+
+1. Essential outfit categories are missing.
+2. Incompatible garment types are combined.
+3. A clothing item appears more than once.
+4. The dress code is clearly incompatible with the requested occasion.
+5. A garment conflicts with an explicitly stated user restriction.
+6. The outfit violates an explicit temperature or weather requirement.
+7. Layering makes the outfit impractical for the selected conditions.
+8. Required pinned clothing items are missing.
+9. A selected item has been marked unavailable.
+10. An invalid garment combination has been generated.
+
+Avoid simplistic fashion rules.
+
+For example, do not automatically reject every combination of brown and black, or every combination of sneakers and formal clothing. Context matters. Some combinations are stylish when executed intentionally.
+
+Rules must recognize intentional streetwear, smart-casual and contemporary fashion contrasts.
+
+Hard rejection should be reserved for genuine incompatibility, not merely unconventional style.
+
+C. Stage two: colour harmony engine
+
+Build a proper colour compatibility system.
+
+Do not compare only colour names.
+
+Use actual colour properties and a consistent colour space such as OKLCH or CIELAB where appropriate.
+
+Recognize the following colour combinations:
+
+- Monochromatic.
+- Tonal.
+- Analogous.
+- Complementary.
+- Split complementary.
+- Triadic.
+- Neutral with accent colour.
+- Neutral combinations.
+- Earth-tone palettes.
+- High-contrast combinations.
+- Muted palettes.
+- Warm palettes.
+- Cool palettes.
+
+The system should understand:
+
+- Hue distance.
+- Colour temperature.
+- Saturation.
+- Lightness.
+- Contrast.
+- Dominant colours.
+- Accent colours.
+- Pattern colour distribution.
+
+For patterned garments, consider their dominant colours rather than treating the garment as a single colour.
+
+A patterned top should be able to work with a plain bottom that picks up one of its secondary colours.
+
+Develop a colour harmony score from 0 to 100.
+
+Do not automatically favour matching colours over complementary colours. A sophisticated contrast can be better than a perfectly matching but visually boring combination.
+
+D. Silhouette and proportion engine
+
+This module should evaluate the overall visual balance of the outfit.
+
+Consider:
+
+- Oversized versus fitted garments.
+- Top volume versus bottom volume.
+- Garment lengths.
+- Waist positioning.
+- Layering bulk.
+- Trouser width.
+- Shoe volume.
+- Dress length.
+- Jacket length.
+- Proportion relationships.
+
+Examples of useful compatibility knowledge:
+
+- An oversized top can work well with streamlined bottoms.
+- Wide-leg trousers can work with fitted, cropped or carefully proportioned tops.
+- A bulky upper layer should not automatically be combined with several equally bulky layers.
+- Shoe shape and volume should be considered alongside trouser width and hem length.
+- Layering should look intentional rather than accidental.
+
+Do not enforce one universal body ideal.
+
+Allow users to select silhouette preferences such as:
+
+- Fitted.
+- Relaxed.
+- Oversized.
+- Balanced.
+- Structured.
+- Flowing.
+
+The matching engine should learn the user's preferences rather than judge the user's body.
+
+E. Formality compatibility engine
+
+Create a consistent formality scale from 1 to 5.
+
+Example:
+
+1. Very casual.
+2. Casual.
+3. Smart casual.
+4. Business or semi-formal.
+5. Formal.
+
+Every garment should have a formality score.
+
+Evaluate the relationship between the pieces, the selected dress code and the intended occasion.
+
+Do not simply average scores. A combination can contain pieces that are individually appropriate but collectively inconsistent.
+
+Allow deliberate fashion contrasts where the requested style supports them.
+
+For instance, modern smart-casual styling may intentionally combine tailored trousers and clean sneakers.
+
+F. Pattern and texture engine
+
+Recognize:
+
+- Solid.
+- Striped.
+- Checked.
+- Floral.
+- Geometric.
+- Abstract.
+- Animal print.
+- Camouflage.
+- Textured patterns.
+- Other patterns.
+
+Evaluate:
+
+- Number of competing patterns.
+- Pattern scale.
+- Pattern intensity.
+- Colour relationships.
+- Visual complexity.
+- Texture relationships.
+
+Generally prefer a clear visual hierarchy.
+
+For example:
+
+- A dominant patterned item can be balanced with simpler garments.
+- Two patterns may work if their scale and colour relationships are controlled.
+- Several intense patterns may create unnecessary visual competition.
+
+These are contextual preferences, not absolute prohibitions.
+
+G. Fabric and layering compatibility
+
+Consider fabric, thickness, texture, warmth, drape and season.
+
+Create sensible combinations such as:
+
+- Denim with knitwear.
+- Linen with lightweight cotton.
+- Structured tailoring with suitable footwear.
+- Lightweight layers for warmer conditions.
+- Appropriate outerwear for cooler conditions.
+
+Reject clearly impractical combinations while allowing fashionable material contrasts.
+
+H. Occasion and weather engine
+
+Every outfit should be assessed against its purpose.
+
+For example:
+
+- Beachwear should be comfortable and suitable for the environment.
+- Office wear should respect the selected workplace dress code.
+- Dinner outfits should balance the venue, formality and personal style.
+- Gym outfits should prioritize movement and practicality.
+- Wedding outfits should respect the event's dress code.
+- Travel outfits should balance appearance and comfort.
+
+Allow users to specify weather manually or provide weather information through a future optional integration.
+
+Do not assume that every user lives in the same climate.
+
+I. Style compatibility matrix
+
+Create a curated style compatibility matrix.
+
+Example style groups:
+
+- Minimalist.
+- Old money.
+- Classic.
+- Streetwear.
+- Smart casual.
+- Business casual.
+- Sporty.
+- Athleisure.
+- Elegant.
+- Contemporary.
+- Vintage.
+- Preppy.
+- Bohemian.
+- Casual.
+- Avant-garde.
+
+The engine should understand compatible style relationships.
+
+For example, minimalist and classic elements can often work together. Streetwear and sporty elements can work together. Elegant tailoring can coexist with carefully selected contemporary pieces.
+
+The matrix must allow intentional mixed-style outfits but penalize combinations that have no coherent visual direction.
+
+The matrix should be configurable and versioned.
+
+J. Stage three: weighted outfit scoring
+
+After hard filtering, calculate a score from 0 to 100.
+
+Use the following initial scoring weights:
+
+Factor| Weight
+Colour harmony| 20
+Silhouette and proportions| 16
+Occasion suitability| 15
+Formality consistency| 12
+Style coherence| 10
+Pattern and texture balance| 8
+Weather and season suitability| 8
+Footwear and garment compatibility| 6
+Personal preferences| 5
+TOTAL| 100
+
+Normalize every component before applying its weight.
+
+Create a configurable minimum quality threshold. Start with 72/100 and tune it using test cases.
+
+Outfits below the threshold should not be included in the normal recommendations.
+
+Do not allow a very high colour score to hide a serious dress-code problem. Hard rules must be evaluated before the weighted score.
+
+Every result should contain:
+
+- Total compatibility score.
+- Individual component scores.
+- Passed and failed validation checks.
+- Selected garments.
+- Explanation of why the combination works.
+- Any relevant trade-offs.
+
+Never manufacture a high score simply because there are too few alternatives.
+
+K. Stage four: outfit ranking and diversity
+
+Once candidates have been scored:
+
+- Rank from highest quality to lowest.
+- Remove duplicate combinations.
+- Avoid repeated combinations with only one accessory changed.
+- Encourage variety in silhouette.
+- Encourage variety in colour palette.
+- Encourage variety in styling direction.
+- Avoid repeatedly using the same clothing items.
+- Maintain relevance to the original prompt.
+
+Implement a diversity method such as Maximal Marginal Relevance (MMR), or an equivalent score combining outfit quality and similarity penalties.
+
+For example, when presenting five recommendations, do not show five outfits that all contain the same shirt and trousers with slightly different shoes.
+
+If the user's wardrobe is small, adapt the diversity rules instead of returning no results.
+
+L. Stage five: no-good-outfit fallback
+
+This feature is extremely important.
+
+If no combination reaches the minimum quality score, do not display poor combinations just to fill the screen.
+
+Instead, explain that the current wardrobe does not contain enough compatible pieces.
+
+Provide useful suggestions such as:
+
+- A more suitable footwear option is missing.
+- The available tops do not match the requested dress code.
+- A suitable layering piece is unavailable.
+- Relaxing a colour restriction would provide more options.
+
+Offer the ability to relax selected constraints or generate a different style direction.
+
+Never pretend that an unsuitable outfit is stylish.
+
+---
+
+6. AI INTEGRATION
+
+Use Gemini as a supporting intelligence layer.
+
+It should perform four main tasks.
+
+A. Natural-language prompt interpretation
+
+When a user types an outfit request, Gemini should convert it into a structured JSON object.
+
+Example:
+
+User prompt:
+
+"Give me a mature smart-casual outfit for a dinner date. I prefer dark neutrals, no flashy colours, and I want to wear my black loafers."
+
+Structured output should resemble:
+
+{
+"occasion": "dinner_date",
+"dressCode": "smart_casual",
+"formalityRange": [2, 4],
+"styleTags": ["mature", "minimalist", "sophisticated"],
+"preferredPalette": ["dark_neutrals"],
+"excludedColors": ["neon"],
+"requiredItemIds": ["user_selected_black_loafers"],
+"excludedItemIds": [],
+"weather": null,
+"useOnlyCloset": true
+}
+
+Use a strict schema and validate the output before passing it to the fashion engine.
+
+Never let unvalidated AI output directly select or display an outfit.
+
+If Gemini is unavailable, provide sensible defaults and allow the user to continue.
+
+B. Clothing photo classification
+
+When the user uploads a clothing photo:
+
+- Detect the likely garment type.
+- Identify dominant colours.
+- Identify visible patterns.
+- Estimate fabric or texture only when reasonably identifiable.
+- Suggest style tags.
+- Suggest formality.
+- Suggest suitable occasions.
+- Return confidence values.
+
+The user must confirm or edit the suggestions.
+
+When confidence is low, do not invent certainty.
+
+C. Fashion explanation
+
+Gemini may help turn the fashion engine's verified scoring results into natural explanations.
+
+Example:
+
+"This combination works because the neutral trousers balance the stronger colour of the top, while the structured shoes maintain the smart-casual direction."
+
+Only allow explanations supported by actual outfit attributes and scoring results.
+
+D. Conversational refinement
+
+Support follow-up requests such as:
+
+- Make it more casual.
+- Give me something more elegant.
+- Keep the same shoes but change the rest.
+- Use more neutral colours.
+- Make it suitable for warmer weather.
+- Show me another direction.
+- I don't like oversized clothing.
+
+Convert these requests into updated constraints and rerun the matching engine.
+
+Gemini must not bypass hard compatibility rules.
+
+Important: Outfit scoring and ranking must work without any Gemini call. Do not send an AI request every time a user swipes to the next outfit.
+
+---
+
+7. CUSTOM AVATAR SYSTEM
+
+This should be one of the most visually appealing features.
+
+Build a custom avatar creator.
+
+A user should be able to create a digital representation of themselves by selecting:
+
+- Skin tone.
+- Face shape.
+- Hairstyle.
+- Hair colour.
+- Eye style.
+- Facial details.
+- Body frame.
+- Height proportions.
+- Optional facial hair.
+- Optional accessories.
+
+Provide inclusive options and allow the user to customize the avatar without needing to upload a personal photograph.
+
+Save the avatar to the user's account.
+
+Avatar rendering
+
+Build a layered 2D illustrated avatar rendering system using SVG, Canvas or another appropriate frontend rendering approach.
+
+Use a consistent avatar base with separate rendering layers:
+
+1. Body.
+2. Legs.
+3. Shoes.
+4. Bottom garments.
+5. Tops.
+6. Dresses and one-piece garments.
+7. Outerwear.
+8. Accessories.
+
+Garment layers should be selected according to the outfit generated by the fashion engine.
+
+Each garment type should have appropriate templates and positioning.
+
+Preserve the avatar's proportions across outfit changes.
+
+Allow the user to rotate or change the avatar presentation where practical.
+
+The renderer should show:
+
+- Garment colours.
+- General garment shape.
+- Patterns where supported.
+- Layering.
+- Shoes.
+- Accessories.
+
+Do not simply stretch arbitrary clothing photographs over an avatar.
+
+Use a library of reusable garment silhouettes and visual templates. Add new templates as the application grows.
+
+Use the actual wardrobe images in the outfit cards and provide an illustrative avatar representation of the clothing.
+
+Clearly label the avatar rendering as a style preview rather than a guaranteed exact fit or photorealistic virtual try-on.
+
+The avatar must update immediately when the user selects a different generated outfit.
+
+---
+
+8. OUTFIT DISCOVERY AND SWIPE EXPERIENCE
+
+This should be a polished, enjoyable experience.
+
+After generation, display a stack or horizontal carousel of outfit cards.
+
+Each outfit card should contain:
+
+- A large avatar preview.
+- The outfit's full list of clothing items.
+- Images of the actual wardrobe items.
+- Compatibility score.
+- Occasion.
+- Style description.
+- Colour palette.
+- Reasons why the combination works.
+
+Allow users to swipe horizontally.
+
+Recommended interaction:
+
+- Swipe left: skip this outfit.
+- Swipe right: save or favourite the outfit.
+- Tap: open full outfit details.
+- A visible button: save look.
+- A visible button: regenerate similar looks.
+- A visible button: see alternative combinations.
+
+Provide a clear visual indicator for available actions.
+
+Allow the user to:
+
+- Pin an individual item and regenerate the rest.
+- Exclude a particular item.
+- Replace an individual garment.
+- Request a more casual or formal version.
+- Generate more variations.
+- Save the outfit.
+- Mark the outfit as worn.
+- Add a personal rating or comment.
+
+Maintain smooth, responsive swipe gestures on mobile devices.
+
+Avoid accidentally triggering browser back navigation during swipe interactions.
+
+---
+
+9. SAVED LOOKS AND WARDROBE MANAGEMENT
+
+Separate the concept of individual clothing items from complete outfits.
+
+The My Closet area should contain two sections:
+
+My Clothes
+The user's individual wardrobe items.
+
+Saved Looks
+Complete outfits generated or manually assembled by the user.
+
+A saved outfit must retain references to the original wardrobe items.
+
+Do not duplicate clothing items when saving an outfit.
+
+Users should be able to:
+
+- Open a saved look.
+- Preview it on their avatar.
+- Edit its notes.
+- Mark it as worn.
+- Remove it from saved looks.
+- View all saved looks containing a particular item.
+- View outfit history.
+
+Include a simple outfit usage history to discourage constant repetition when the user wants variety.
+
+---
+
+10. PERSONALIZATION AND LEARNING SYSTEM
+
+Build a lightweight user preference system.
+
+Collect feedback through clear actions:
+
+- Like.
+- Dislike.
+- Save.
+- Skip.
+- Mark as worn.
+- Rate outfit.
+- Prefer this style.
+- Avoid this style.
+
+Use the feedback to update preference weights and rankings.
+
+For example:
+
+- Repeatedly liking neutral outfits should strengthen the user's preference for neutral palettes.
+- Repeatedly skipping oversized combinations should reduce their ranking.
+- Frequently saving smart-casual outfits should increase their relevance when the prompt is broad.
+
+However:
+
+- Explicit user restrictions always take priority.
+- User preferences must not override hard compatibility rules.
+- A single dislike should not permanently eliminate a style.
+- Allow users to reset learned preferences.
+- Make the learned preferences visible and editable in Profile.
+
+Keep this system understandable and predictable.
+
+---
+
+11. DATABASE AND DATA STRUCTURE
+
+Create a well-organized Firestore structure.
+
+Suggested structure:
+
+users/{uid}
+
+users/{uid}/profile
+users/{uid}/preferences
+users/{uid}/avatars/{avatarId}
+users/{uid}/wardrobe/{itemId}
+users/{uid}/savedOutfits/{outfitId}
+users/{uid}/outfitHistory/{historyId}
+users/{uid}/feedback/{feedbackId}
+users/{uid}/generationSessions/{sessionId}
+
+Use references rather than duplicating large images or entire wardrobe records.
+
+Every user's data must be isolated.
+
+A user must never be able to view, edit or delete another user's wardrobe, avatar or saved outfits.
+
+Configure and verify Firestore Security Rules.
+
+Add useful database indexes where necessary.
+
+Implement reliable loading, error handling and empty states.
+
+Use local caching for better performance.
+
+Support offline access to previously loaded wardrobe data and saved outfits where possible. Queue appropriate user changes for synchronization when connectivity returns.
+
+---
+
+12. USER AUTHENTICATION AND ONBOARDING
+
+Implement functional authentication.
+
+Support Google Sign-In through Firebase Authentication and provide an appropriate account recovery or alternative sign-in path where configured.
+
+Create an onboarding process:
+
+Step 1: Create account or sign in.
+
+Step 2: Select general style preferences.
+
+Step 3: Choose preferred fits and silhouettes.
+
+Step 4: Create a personal avatar.
+
+Step 5: Add the first clothing items.
+
+Step 6: Generate the user's first outfit.
+
+Do not force the user to complete every onboarding step before accessing the application.
+
+Allow the user to skip optional steps and return later.
+
+A first-time user should be able to understand and use the application without a tutorial.
+
+Provide clearly labelled sample wardrobe data only if a demo mode is implemented. Never mix fake demo clothes with a real user's wardrobe.
+
+---
+
+13. PROFILE AND SETTINGS
+
+Include:
+
+- Account settings.
+- User preferences.
+- Preferred styles.
+- Preferred colours.
+- Avoided colours.
+- Fit preferences.
+- Weather preferences.
+- Avatar settings.
+- Privacy settings.
+- Learned style preferences.
+- Data export.
+- Account deletion.
+- Sign out.
+
+Make account deletion and data export real, not decorative buttons.
+
+---
+
+14. PERFORMANCE AND MOBILE EXPERIENCE
+
+The application must perform well on ordinary Android smartphones.
+
+Prioritize:
+
+- Fast initial loading.
+- Compressed clothing images.
+- Lazy loading.
+- Efficient image caching.
+- Efficient outfit candidate generation.
+- Smooth scrolling.
+- Low memory usage.
+- Small mobile-friendly components.
+- Clear loading indicators.
+- Graceful failure handling.
+
+Do not run expensive image generation for every outfit.
+
+The avatar preview should be rendered locally from reusable assets and templates.
+
+The fashion matching engine should execute efficiently on the user's available wardrobe.
+
+Avoid unnecessary AI requests.
+
+Implement proper PWA installation support where possible:
+
+- Web app manifest.
+- Appropriate app icons.
+- Service worker.
+- Offline fallback.
+- Installable mobile experience.
+
+---
+
+15. SECURITY AND PRIVACY
+
+This application will contain personal photographs, wardrobe details and user account information.
+
+Implement:
+
+- Firebase authentication checks.
+- Firestore per-user security rules.
+- Secure image-storage access.
+- Server-side secret management.
+- Input validation.
+- File-type validation.
+- Upload size restrictions.
+- Safe image processing.
+- API request limits.
+- Error handling without leaking sensitive information.
+
+Never place API keys in frontend code.
+
+Never trust user-supplied ownership IDs or permissions.
+
+Only allow authorized users to access their own resources.
+
+Avoid storing uploaded photos unnecessarily.
+
+Give users control over their uploaded images and account data.
+
+---
+
+16. TESTING AND QUALITY ASSURANCE
+
+Do not consider the application complete simply because the screens render.
+
+Build real automated tests for the core fashion engine.
+
+At minimum, test:
+
+Outfit construction
+
+- Valid top + bottom + shoes combination.
+- Dress-based outfit.
+- Jumpsuit-based outfit.
+- Layered outfit.
+- Matching coordinated set.
+- Missing essential garment.
+- Duplicate item.
+- Invalid garment combination.
+
+Colour compatibility
+
+- Neutral combinations.
+- Monochromatic combinations.
+- Analogous combinations.
+- Complementary combinations.
+- Triadic combinations.
+- Patterned garment with neutral garments.
+- Poorly coordinated colour combinations.
+
+Silhouette
+
+- Oversized top with streamlined bottom.
+- Oversized top with oversized bottom.
+- Wide-leg trousers with suitable shoes.
+- Layering bulk incompatibility.
+- Garment length compatibility.
+
+Occasion and formality
+
+- Casual occasion.
+- Smart-casual occasion.
+- Business occasion.
+- Formal occasion.
+- Intentionally mixed smart-casual styling.
+- Inappropriate dress-code combination.
+
+Diversity and ranking
+
+- Remove duplicate outfits.
+- Avoid near-duplicate recommendations.
+- Maintain quality while encouraging variety.
+- Handle a small wardrobe intelligently.
+
+AI
+
+- Valid prompt interpretation.
+- Incomplete prompt handling.
+- Invalid JSON recovery.
+- Low-confidence garment classification.
+- Gemini unavailable fallback.
+- AI output cannot bypass hard rules.
+
+Security
+
+- User data isolation.
+- Unauthorized access rejection.
+- File validation.
+- API-key protection.
+
+Create test fixtures with realistic clothing records and expected outcomes.
+
+The engine must explain why an outfit passed or failed.
+
+Create a development-only test screen or diagnostics view that allows me to inspect:
+
+- Candidate outfits.
+- Rejected combinations.
+- Rejection reasons.
+- Individual compatibility scores.
+- Final ranking.
+
+Do not expose internal diagnostics to ordinary users.
+
+---
+
+17. IMPORTANT DEVELOPMENT RULES
+
+Follow these requirements throughout development:
+
+1. Do not build fake buttons or decorative controls that do nothing.
+2. Do not use placeholder data as a substitute for actual functionality.
+3. Do not make the entire outfit engine depend on Gemini.
+4. Do not generate random clothing combinations.
+5. Do not display outfits that fail the compatibility threshold.
+6. Do not pretend that the avatar preview is an exact virtual try-on.
+7. Do not store clothing images as oversized Base64 strings inside Firestore documents.
+8. Do not expose secrets.
+9. Do not sacrifice mobile usability for desktop appearance.
+10. Do not create unnecessary paid service dependencies.
+11. Do not put the entire matching engine inside one unmaintainable component.
+12. Do not ignore database security rules.
+13. Do not silently discard errors.
+14. Do not stop after creating the homepage.
+
+Use reusable components, clean TypeScript types, modular services and understandable architecture.
+
+Persist user data correctly.
+
+Ensure that reloading the application does not erase saved outfits, avatar information or wardrobe records.
+
+---
+
+18. BUILD EXECUTION ORDER
+
+Build the application in the following logical sequence, but keep the architecture integrated.
+
+Phase 1: Application foundation
+
+- Project structure.
+- Mobile-first UI.
+- PWA configuration.
+- Authentication.
+- Firestore setup.
+- User onboarding.
+- Profile and preferences.
+
+Phase 2: Digital closet
+
+- Add clothing.
+- Upload photos.
+- Image classification.
+- Edit metadata.
+- Wardrobe categories.
+- Search and filtering.
+- Persistent storage.
+
+Phase 3: Fashion engine
+
+- Clothing taxonomy.
+- Outfit construction templates.
+- Hard compatibility filters.
+- Colour harmony.
+- Silhouette compatibility.
+- Formality.
+- Style compatibility.
+- Pattern and fabric scoring.
+- Occasion and weather scoring.
+- Weighted ranking.
+- Outfit diversity.
+- Test fixtures.
+
+Phase 4: Avatar
+
+- Avatar customization.
+- Layered avatar renderer.
+- Garment templates.
+- Outfit-to-avatar rendering.
+- Avatar persistence.
+
+Phase 5: AI and outfit generator
+
+- Natural-language interpretation.
+- Structured prompt validation.
+- Outfit candidate generation.
+- AI-assisted explanations.
+- Conversational refinement.
+- Fallback behaviour.
+
+Phase 6: Discovery and saved looks
+
+- Swipeable outfit cards.
+- Pin and replace garments.
+- Save looks.
+- Outfit history.
+- Feedback and personalization.
+
+Phase 7: Polish and verification
+
+- Performance optimization.
+- Security review.
+- Mobile interaction testing.
+- Offline functionality.
+- Automated tests.
+- Bug fixes.
+- PWA installation verification.
+
+You should implement features in working increments rather than creating all the screens first and leaving the functionality unfinished.
+
+---
+
+19. FINAL ACCEPTANCE CRITERIA
+
+Before declaring the project complete, verify that:
+
+- A user can register and sign in.
+- A user can create and customize an avatar.
+- A user can add real clothing images from their phone.
+- Clothing records persist after reload.
+- Users can edit and remove wardrobe items.
+- Gemini can interpret outfit requests into structured constraints.
+- Outfit generation works even when Gemini is unavailable.
+- The deterministic matching engine produces valid combinations.
+- Bad combinations are rejected.
+- Outfits are ranked by compatibility.
+- Visually repetitive recommendations are reduced.
+- A user can swipe through recommendations.
+- A selected outfit appears on the user's avatar.
+- A user can save a complete outfit.
+- Saved outfits persist after reload.
+- Feedback affects future recommendations.
+- Each user can access only their own data.
+- The application works on mobile screens.
+- The PWA can be installed where supported.
+- The major user flows have been tested.
+
+The final product should feel like a real, polished fashion technology application, not an AI chatbot wrapped in a clothing-themed interface.
+
+Start building now. Establish the complete architecture, generate the real application files, implement the functionality in the sequence above, run the tests, inspect the mobile interface and fix errors. Do not stop after presenting a development plan.

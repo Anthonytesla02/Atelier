@@ -1,0 +1,6 @@
+{
+  "name": "Atelier",
+  "description": "Mobile-first digital closet and deterministic outfit generator with a custom layered avatar and smart styling assistant.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

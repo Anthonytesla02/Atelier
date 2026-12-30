@@ -1,0 +1,206 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile document stored under users/{uid}.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 160 },
+        "onboardingComplete": { "type": "boolean" },
+        "storageNoticeDismissed": { "type": "boolean" },
+        "createdAt": { "type": "object" },
+        "updatedAt": { "type": "object" }
+      },
+      "required": ["ownerId", "displayName", "onboardingComplete", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User style preferences and learned feedback weights.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "preferredStyles": { "type": "array" },
+        "preferredColors": { "type": "array" },
+        "avoidedColors": { "type": "array" },
+        "fitPreferences": { "type": "array" },
+        "defaultWeather": { "type": "string", "maxLength": 32 },
+        "temperatureUnit": { "type": "string", "enum": ["C", "F"] },
+        "privacyLocalImagesOnly": { "type": "boolean" },
+        "learnedWeights": { "type": "object" },
+        "updatedAt": { "type": "object" }
+      },
+      "required": ["ownerId", "preferredStyles", "preferredColors", "avoidedColors", "fitPreferences", "defaultWeather", "temperatureUnit", "learnedWeights", "updatedAt"]
+    },
+    "AvatarConfig": {
+      "title": "AvatarConfig",
+      "description": "Customizable 2D layered avatar configuration.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "skinTone": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "faceShape": { "type": "string", "enum": ["oval", "round", "square", "heart"] },
+        "hairstyle": { "type": "string", "maxLength": 32 },
+        "hairColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "eyeStyle": { "type": "string", "maxLength": 32 },
+        "facialHair": { "type": "string", "maxLength": 32 },
+        "facialDetail": { "type": "string", "maxLength": 32 },
+        "bodyFrame": { "type": "string", "enum": ["slim", "balanced", "athletic", "broad", "curvy"] },
+        "heightProportion": { "type": "string", "enum": ["petite", "average", "tall"] },
+        "glasses": { "type": "string", "maxLength": 32 },
+        "earrings": { "type": "boolean" },
+        "updatedAt": { "type": "object" }
+      },
+      "required": ["ownerId", "name", "skinTone", "faceShape", "hairstyle", "hairColor", "eyeStyle", "facialHair", "bodyFrame", "heightProportion", "updatedAt"]
+    },
+    "WardrobeItem": {
+      "title": "WardrobeItem",
+      "description": "Individual clothing item metadata (images stored in IndexedDB/Storage, never huge base64).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 32 },
+        "subcategory": { "type": "string", "maxLength": 48 },
+        "brand": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "imageRef": { "type": "string", "maxLength": 300 },
+        "imageStorageKind": { "type": "string", "enum": ["indexeddb", "firebase_storage", "asset", "none"] },
+        "primaryColor": { "type": "string", "maxLength": 40 },
+        "primaryHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "secondaryColors": { "type": "array" },
+        "secondaryHexes": { "type": "array" },
+        "formality": { "type": "integer" },
+        "styleTags": { "type": "array" },
+        "occasions": { "type": "array" },
+        "fit": { "type": "string", "maxLength": 32 },
+        "silhouette": { "type": "string", "maxLength": 32 },
+        "volume": { "type": "string", "maxLength": 24 },
+        "length": { "type": "string", "maxLength": 24 },
+        "waistRise": { "type": "string", "maxLength": 24 },
+        "sleeveLength": { "type": "string", "maxLength": 24 },
+        "neckline": { "type": "string", "maxLength": 24 },
+        "fabric": { "type": "string", "maxLength": 32 },
+        "texture": { "type": "string", "maxLength": 32 },
+        "pattern": { "type": "string", "maxLength": 32 },
+        "patternScale": { "type": "string", "maxLength": 24 },
+        "seasons": { "type": "array" },
+        "weather": { "type": "array" },
+        "favorite": { "type": "boolean" },
+        "available": { "type": "boolean" },
+        "wearCount": { "type": "integer" },
+        "lastWornAt": { "type": "string", "maxLength": 40 },
+        "userTags": { "type": "array" },
+        "rating": { "type": "integer" },
+        "setId": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "object" },
+        "updatedAt": { "type": "object" }
+      },
+      "required": ["ownerId", "name", "category", "primaryColor", "primaryHex", "formality", "fit", "favorite", "available", "wearCount", "createdAt", "updatedAt"]
+    },
+    "SavedOutfit": {
+      "title": "SavedOutfit",
+      "description": "Saved complete outfit referencing wardrobe item IDs only.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "itemIds": { "type": "array" },
+        "occasion": { "type": "string", "maxLength": 40 },
+        "dressCode": { "type": "string", "maxLength": 40 },
+        "score": { "type": "number" },
+        "styleSummary": { "type": "string", "maxLength": 240 },
+        "explanation": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "rating": { "type": "integer" },
+        "wearCount": { "type": "integer" },
+        "lastWornAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "object" },
+        "updatedAt": { "type": "object" }
+      },
+      "required": ["ownerId", "title", "itemIds", "occasion", "score", "wearCount", "createdAt", "updatedAt"]
+    },
+    "OutfitHistoryEntry": {
+      "title": "OutfitHistoryEntry",
+      "description": "Usage history record when a user marks an outfit as worn.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outfitId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 100 },
+        "itemIds": { "type": "array" },
+        "occasion": { "type": "string", "maxLength": 40 },
+        "wornAt": { "type": "object" }
+      },
+      "required": ["ownerId", "title", "itemIds", "occasion", "wornAt"]
+    },
+    "OutfitFeedback": {
+      "title": "OutfitFeedback",
+      "description": "User style feedback record used for explainable personalization.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "enum": ["like", "dislike", "save", "skip", "worn", "rate", "prefer_style", "avoid_style"] },
+        "itemIds": { "type": "array" },
+        "styleTags": { "type": "array" },
+        "palette": { "type": "array" },
+        "fits": { "type": "array" },
+        "occasion": { "type": "string", "maxLength": 40 },
+        "rating": { "type": "integer" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["ownerId", "action", "createdAt"]
+    },
+    "GenerationSession": {
+      "title": "GenerationSession",
+      "description": "Saved metadata summary of an outfit generation request.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "prompt": { "type": "string", "maxLength": 400 },
+        "occasion": { "type": "string", "maxLength": 40 },
+        "dressCode": { "type": "string", "maxLength": 40 },
+        "resultCount": { "type": "integer" },
+        "topScore": { "type": "number" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["ownerId", "occasion", "resultCount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Owner-isolated user profile document."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "UserPreferences" },
+      "description": "Owner-isolated user style preferences and learned weights."
+    },
+    "/users/{userId}/avatars/{avatarId}": {
+      "schema": { "$ref": "AvatarConfig" },
+      "description": "Owner-isolated customizable avatar configuration."
+    },
+    "/users/{userId}/wardrobe/{itemId}": {
+      "schema": { "$ref": "WardrobeItem" },
+      "description": "Owner-isolated digital wardrobe items (references only, no base64 images)."
+    },
+    "/users/{userId}/savedOutfits/{outfitId}": {
+      "schema": { "$ref": "SavedOutfit" },
+      "description": "Owner-isolated saved outfits referencing wardrobe item IDs."
+    },
+    "/users/{userId}/outfitHistory/{historyId}": {
+      "schema": { "$ref": "OutfitHistoryEntry" },
+      "description": "Owner-isolated history of worn outfits."
+    },
+    "/users/{userId}/feedback/{feedbackId}": {
+      "schema": { "$ref": "OutfitFeedback" },
+      "description": "Owner-isolated user feedback records for personalization."
+    },
+    "/users/{userId}/generationSessions/{sessionId}": {
+      "schema": { "$ref": "GenerationSession" },
+      "description": "Owner-isolated generation session summaries."
+    }
+  }
+}
